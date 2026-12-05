@@ -150,10 +150,10 @@ flowchart TB
 - A running MongoDB server or an authorized MongoDB connection.
 - Optional: a writing provider and one supported scheduler.
 
-The commands below use **PowerShell**. Replace the repository owner after publishing:
+The commands below use **PowerShell**:
 
 ```powershell
-git clone https://github.com/YOUR-USERNAME/workzen.git
+git clone https://github.com/AmbadkarAniket/workzen.git
 Set-Location workzen
 npm.cmd ci
 uv sync --locked --managed-python --project ai-engine --python 3.12
