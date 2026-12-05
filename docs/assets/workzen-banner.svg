@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">WorkZen — Your next opportunity, with a clearer plan.</title>
+  <desc id="desc">Discover jobs, rank evidence, prepare with AI and track applications.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141b26"/><stop offset="1" stop-color="#101219"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".07"/></pattern>
+  </defs>
+  <rect width="1280" height="360" rx="24" fill="url(#background)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#dots)"/>
+  <path d="M1040 0h240v360H810" fill="#ff7348" opacity=".06"/>
+  <rect x="48" y="44" width="52" height="52" rx="14" fill="#ff7348"/>
+  <path d="M64 70l9 9 15-24M63 80h24" fill="none" stroke="#161a22" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="118" y="83" font-family="Segoe UI,Arial,sans-serif" font-size="42" font-weight="700" fill="#f7f8fc">Work<tspan fill="#ff8b68">Zen</tspan></text>
+  <text x="50" y="159" font-family="Segoe UI,Arial,sans-serif" font-size="38" font-weight="700" fill="#f7f8fc">Your next opportunity, with a clearer plan.</text>
+  <text x="51" y="198" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#acb6c9">Find relevant roles. Understand your matches. Keep moving forward.</text>
+  <g font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600">
+    <rect x="50" y="255" width="215" height="53" rx="12" fill="#232a38" stroke="#384255"/><text x="73" y="288" fill="#e7ecf6">01 / Discover jobs</text>
+    <path d="M280 282h24m-7-6 7 6-7 6" fill="none" stroke="#ff8b68" stroke-width="2"/>
+    <rect x="320" y="255" width="235" height="53" rx="12" fill="#232a38" stroke="#384255"/><text x="343" y="288" fill="#e7ecf6">02 / Rank the evidence</text>
+    <path d="M570 282h24m-7-6 7 6-7 6" fill="none" stroke="#ff8b68" stroke-width="2"/>
+    <rect x="610" y="255" width="245" height="53" rx="12" fill="#232a38" stroke="#384255"/><text x="633" y="288" fill="#e7ecf6">03 / Prepare with AI</text>
+    <path d="M870 282h24m-7-6 7 6-7 6" fill="none" stroke="#ff8b68" stroke-width="2"/>
+    <rect x="910" y="255" width="320" height="53" rx="12" fill="#34241f" stroke="#ff8b68"/><text x="933" y="288" fill="#ffbcaa">04 / Track applications</text>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+[
+  { "provider": "greenhouse", "token": "stripe", "company": "Stripe" },
+  { "provider": "greenhouse", "token": "cloudflare", "company": "Cloudflare" },
+  { "provider": "greenhouse", "token": "figma", "company": "Figma" },
+  { "provider": "greenhouse", "token": "databricks", "company": "Databricks" },
+  { "provider": "greenhouse", "token": "razorpaysoftwareprivatelimited", "company": "Razorpay" },
+  { "provider": "lever", "token": "spotify", "company": "Spotify" },
+  { "provider": "lever", "token": "palantir", "company": "Palantir" },
+  { "provider": "ashby", "token": "openai", "company": "OpenAI" },
+  { "provider": "ashby", "token": "notion", "company": "Notion" },
+  { "provider": "ashby", "token": "ramp", "company": "Ramp" },
+  { "provider": "ashby", "token": "perplexity", "company": "Perplexity" },
+  { "provider": "jobicy" }
+]

@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens (see .claude/skills/ui-design/SKILL.md)
+
+   Two layers:
+   1. Raw palette values per theme (--c-*), below.
+   2. Tailwind tokens (--color-*) that point at them, in @theme.
+   Components use the Tailwind tokens only, so every utility
+   (bg-paper-50, text-ink-900, ...) follows the active theme.
+   Theme is set with <html data-theme="light|dark">.
+------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --c-paper-50: #fffaf3;
+  --c-paper-100: #fff3e6;
+  --c-paper-200: #fbe5d0;
+  --c-paper-300: #f1d2b6;
+  --c-surface: #ffffff;
+
+  /* Text and borders */
+  --c-ink-900: #1f1914;
+  --c-ink-800: #2d251e;
+  --c-ink-700: #463c33;
+  --c-ink-600: #5f5348;
+  --c-ink-500: #756858;
+  --c-ink-400: #9c8f83;
+  --c-ink-300: #c4b8ab;
+  --c-ink-200: #e3d8cb;
+  --c-ink-100: #efe6da;
+  --c-outline: #1f1914;
+
+  /* Orange accent: light tints are backgrounds, 700 is text on a tint */
+  --c-primary-50: #fff2ea;
+  --c-primary-100: #ffe2d1;
+  --c-primary-200: #ffc9ab;
+  --c-primary-300: #ffa97d;
+  --c-primary-700: #b83f10;
+
+  /* Pastel surfaces and their icon colors */
+  --c-tint-peach: #ffe3d6;
+  --c-tint-sun: #fff0c2;
+  --c-tint-mint: #dcf3e1;
+  --c-tint-lilac: #ebe3ff;
+  --c-tint-sky: #dcebff;
+  --c-tint-rose: #ffdde0;
+  --c-hue-peach: #e4531a;
+  --c-hue-sun: #b97a0a;
+  --c-hue-mint: #23804a;
+  --c-hue-lilac: #6a45d1;
+  --c-hue-sky: #2468bf;
+  --c-hue-rose: #c63d58;
+
+  --c-success: #23804a;
+  --c-warning: #9a5b00;
+  --c-danger: #b8283d;
+
+  --c-shadow: 70 40 15;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --c-paper-50: #14100d;
+  --c-paper-100: #1b1612;
+  --c-paper-200: #241d17;
+  --c-paper-300: #2e251d;
+  --c-surface: #1e1813;
+
+  --c-ink-900: #f6efe6;
+  --c-ink-800: #e9e0d5;
+  --c-ink-700: #d3c8bb;
+  --c-ink-600: #b7ab9d;
+  --c-ink-500: #9a8e80;
+  --c-ink-400: #7c7164;
+  --c-ink-300: #54493f;
+  --c-ink-200: #3a322a;
+  --c-ink-100: #2a231d;
+  --c-outline: #5f5144;
+
+  --c-primary-50: #2b170d;
+  --c-primary-100: #3b200f;
+  --c-primary-200: #5a2c13;
+  --c-primary-300: #a14a1f;
+  --c-primary-700: #ffb08a;
+
+  --c-tint-peach: #3a2218;
+  --c-tint-sun: #3a3015;
+  --c-tint-mint: #1b3324;
+  --c-tint-lilac: #2a2440;
+  --c-tint-sky: #1c2b40;
+  --c-tint-rose: #3b1f26;
+  --c-hue-peach: #ff8a52;
+  --c-hue-sun: #f0b429;
+  --c-hue-mint: #4cc784;
+  --c-hue-lilac: #a48bff;
+  --c-hue-sky: #6aa8f5;
+  --c-hue-rose: #f0788b;
+
+  --c-success: #5fd08a;
+  --c-warning: #f0b429;
+  --c-danger: #ff7a8a;
+
+  --c-shadow: 0 0 0;
+}
+
+@theme {
+  /* Fonts */
+  --font-display: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+
+  /* Type scale (1.25 ratio, base 16px) */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 2.5rem;
+  --text-3xl: 2.5rem;
+  --text-3xl--line-height: 3rem;
+  --text-4xl: 3.5rem;
+  --text-4xl--line-height: 3.75rem;
+  --text-display: 4.5rem;
+  --text-display--line-height: 4.75rem;
+
+  --tracking-heading: -0.025em;
+  --tracking-label: 0.08em;
+
+  /* Radius scale */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Theme-aware colors */
+  --color-paper-50: var(--c-paper-50);
+  --color-paper-100: var(--c-paper-100);
+  --color-paper-200: var(--c-paper-200);
+  --color-paper-300: var(--c-paper-300);
+  --color-surface: var(--c-surface);
+
+  --color-ink-900: var(--c-ink-900);
+  --color-ink-800: var(--c-ink-800);
+  --color-ink-700: var(--c-ink-700);
+  --color-ink-600: var(--c-ink-600);
+  --color-ink-500: var(--c-ink-500);
+  --color-ink-400: var(--c-ink-400);
+  --color-ink-300: var(--c-ink-300);
+  --color-ink-200: var(--c-ink-200);
+  --color-ink-100: var(--c-ink-100);
+  --color-outline: var(--c-outline);
+
+  --color-primary-50: var(--c-primary-50);
+  --color-primary-100: var(--c-primary-100);
+  --color-primary-200: var(--c-primary-200);
+  --color-primary-300: var(--c-primary-300);
+  --color-primary-400: #ff8a52;
+  --color-primary-500: #f9682f;
+  --color-primary-600: #e4531a;
+  --color-primary-700: var(--c-primary-700);
+
+  --color-tint-peach: var(--c-tint-peach);
+  --color-tint-sun: var(--c-tint-sun);
+  --color-tint-mint: var(--c-tint-mint);
+  --color-tint-lilac: var(--c-tint-lilac);
+  --color-tint-sky: var(--c-tint-sky);
+  --color-tint-rose: var(--c-tint-rose);
+  --color-hue-peach: var(--c-hue-peach);
+  --color-hue-sun: var(--c-hue-sun);
+  --color-hue-mint: var(--c-hue-mint);
+  --color-hue-lilac: var(--c-hue-lilac);
+  --color-hue-sky: var(--c-hue-sky);
+  --color-hue-rose: var(--c-hue-rose);
+
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --color-danger: var(--c-danger);
+
+  /* Always-dark surfaces (closing section) and the text used on them */
+  --color-night-950: #0d0a08;
+  --color-night-900: #1a1410;
+  --color-night-800: #2a211a;
+  --color-sand-50: #fff6ea;
+  --color-sand-300: #d9ccbc;
+
+  /* Sticker shadows: hard offset, like a cut-out */
+  --shadow-sticker: 4px 4px 0 0 var(--color-outline);
+  --shadow-sticker-sm: 2px 2px 0 0 var(--color-outline);
+  --shadow-soft: 0 12px 28px -14px rgb(var(--c-shadow) / 0.35);
+  --shadow-glow: 0 0 64px -12px color-mix(in srgb, var(--color-primary-500) 55%, transparent);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper-50);
+    scroll-behavior: auto;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper-50);
+    color: var(--color-ink-900);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  ::selection {
+    background-color: var(--color-primary-200);
+    color: var(--color-ink-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Static decorative backgrounds. No blur filters, no fixed attachment,
+   so scrolling stays cheap. */
+@utility dot-grid {
+  background-image: radial-gradient(var(--color-ink-200) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(80% 70% at 50% 35%, black, transparent);
+}
+
+@utility ember-glow {
+  background: radial-gradient(
+    60% 60% at 50% 100%,
+    color-mix(in srgb, var(--color-primary-500) 22%, transparent),
+    transparent 70%
+  );
+}
+
+@utility ember-glow-top {
+  background: radial-gradient(
+    50% 50% at 50% 0%,
+    color-mix(in srgb, var(--color-primary-500) 16%, transparent),
+    transparent 70%
+  );
+}

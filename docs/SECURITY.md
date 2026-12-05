@@ -1,0 +1,12 @@
+# Backend security
+
+- Passwords use salted scrypt. Access JWTs last 15 minutes. Refresh tokens are random strings stored as digests and rotated atomically. Sessions expire after seven days and logout invalidates the session.
+- Express derives the owner ID from the authenticated session. Private records are filtered by that ID even when the request includes an object ID. Internal AI and Hermes calls have separate credentials and scopes.
+- The API and AI bind to loopback in development. Serve the browser and API paths through one TLS reverse proxy for deployment. The login rate limit applies in each API process. Set appropriate shared limits at the proxy before scaling to more processes.
+- The Vite development file allowlist covers the frontend and its dependencies. Keep databases, API configuration and private uploads outside the frontend directory and keep Vite on loopback.
+- Resume bytes are stored outside the web root with generated names. The backend accepts UTF-8 text and serves it only after an ownership check. Place the resume directory on a durable private volume with appropriate OS permissions. The API writes file and metadata separately and logs cleanup errors for operator follow-up.
+- Configure separate credentials and keep `.env` files out of source control. Give Hermes only its discovery credential. The Hermes route accepts a fixed operation and cannot access profiles, resumes, credentials or generic tools.
+- The FreeLLMAPI adapter sends its gateway key only to the configured loopback endpoint and rejects redirects. The router can forward prompts to its upstream provider. Resume workflows still require explicit consent for each submission.
+- Job sources use a strict provider/slug allowlist and fixed HTTPS hosts, reject redirects, and receive no private profiles, resumes or credentials. Response sizes, pages and time are bounded. Source leases and cooldowns are shared in MongoDB. Descriptions pass through an HTML-to-text converter; the frontend renders text, never source HTML. Ashby unlisted postings are excluded. Unknown salary remains empty. Source terms and required attribution must remain satisfied as providers change them.
+- In-app notifications and tracking operate within JobLaunch. The current backend has no tool for submitting applications or sending external messages. Future external actions require explicit user approval.
+- For production, account email verification, password recovery, persistent audit logging, secure browser token storage decisions, monitoring and a restore drill remain deployment work.
